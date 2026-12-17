@@ -5,11 +5,13 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-111111?style=flat-square&logo=threedotjs&logoColor=white)
 
 **Quantum Guardians**는 사람이 많이 모이는 행사장에서 보행자들이 서로 마주치는 구간을 줄이고, 목적지까지 이동할 수 있는 동선을 연구하는 팀입니다.
 
-[시뮬레이션](https://mr2s.vercel.app/) · [프로젝트 전체 코드와 실행 방법](https://github.com/quantum-guardians/capstone-2026) · [최종 보고서](https://github.com/quantum-guardians/capstone-2026/blob/main/docs/01.보고서/03.최종보고서.pdf) · [포스터](https://github.com/quantum-guardians/capstone-2026/blob/main/docs/02.포스터/포스터파일.pdf)
+[시뮬레이션](https://mr2s.vercel.app/) · [배포 구조](#deployment) · [프로젝트 전체 코드와 실행 방법](https://github.com/quantum-guardians/capstone-2026) · [최종 보고서](https://github.com/quantum-guardians/capstone-2026/blob/main/docs/01.보고서/03.최종보고서.pdf) · [포스터](https://github.com/quantum-guardians/capstone-2026/blob/main/docs/02.포스터/포스터파일.pdf)
 
 ## 📋 프로젝트 개요
 
@@ -43,6 +45,46 @@ flowchart LR
 | 비교 실험 | [approach-analysis](https://github.com/quantum-guardians/approach-analysis) | 탐색 방법별 실행 시간과 경로 길이 분석 |
 | 시뮬레이션 | [Twin World](https://github.com/quantum-guardians/capstone-2026/tree/main/twin-world) · [2D 모형](https://github.com/quantum-guardians/capstone-2026/tree/main/simulation-react) · [Unity 모형](https://github.com/quantum-guardians/simulation) | 보행자 이동과 혼잡도 비교 |
 | 연구 자료 | [documents](https://github.com/quantum-guardians/documents) · [전체 프로젝트](https://github.com/quantum-guardians/capstone-2026) | 논문, 포스터, 졸업과제 보고서와 통합 실행 환경 |
+
+<a id="deployment"></a>
+
+## 🐳 배포 아키텍처
+
+웹 편집기에서 호출하는 최적화 API와 여러 그래프를 반복 계산하는 비교 실험은 실행 방식이 다릅니다. API 서버는 요청을 받아 결과를 반환하고, 실험용 컨테이너는 작업을 나눠 결과 파일을 남깁니다.
+
+### 최적화 API 이미지 배포
+
+```mermaid
+flowchart LR
+    A["mr2s-backend · main"] --> B["GitHub Actions"]
+    B -->|Docker 빌드| C["GHCR · mr2s"]
+    C -->|이미지 선택 후 실행| D["FastAPI · 8000"]
+    E["웹 편집기"] -->|도로망과 알고리즘| D
+    D -->|최적화 결과| E
+```
+
+[백엔드 워크플로](https://github.com/quantum-guardians/mr2s-backend/blob/HEAD/.github/workflows/docker-ci.yml)는 `main`에 푸시하면 `ghcr.io/quantum-guardians/mr2s`에 `latest`와 커밋 SHA 태그를 게시합니다. 이 워크플로는 이미지 게시까지 담당합니다.
+
+[백엔드 저장소](https://github.com/quantum-guardians/mr2s-backend)의 [Dockerfile](https://github.com/quantum-guardians/mr2s-backend/blob/HEAD/Dockerfile)을 사용해 로컬에서 API를 확인할 수 있습니다.
+
+```sh
+docker build -t mr2s-api:local .
+docker run --rm -p 127.0.0.1:8000:8000 mr2s-api:local
+```
+
+다른 터미널에서 `curl http://127.0.0.1:8000/api/v2/solvers`를 실행하면 알고리즘별 옵션과 인증 필요 여부를 확인할 수 있습니다.
+
+### 비교 실험용 컨테이너 구성
+
+```mermaid
+flowchart LR
+    T["실험 작업 생성기"] --> Q[("Redis 작업 큐")]
+    Q --> W["AWS Batch 워커"]
+    W -->|JSON 결과 저장| S[("Amazon S3")]
+    S --> V["결과 집계와 시각화"]
+```
+
+[작업 생성기](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.worker)는 각각 다른 진입 명령을 사용합니다. [배치 실행 안내](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/README.md#L199-L286)에 작업 등록, 워커 실행, 결과 수집 방법이 정리돼 있습니다. 아래 실험 수치는 졸업과제 보고서에서 인용했습니다.
 
 ## 🔧 최적화 API
 
