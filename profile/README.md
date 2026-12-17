@@ -13,17 +13,17 @@
 
 [시뮬레이션](https://mr2s.vercel.app/) · [배포 구조](#deployment) · [프로젝트 전체 코드와 실행 방법](https://github.com/quantum-guardians/capstone-2026) · [최종 보고서](https://github.com/quantum-guardians/capstone-2026/blob/main/docs/01.보고서/03.최종보고서.pdf) · [포스터](https://github.com/quantum-guardians/capstone-2026/blob/main/docs/02.포스터/포스터파일.pdf)
 
-## 📋 프로젝트 개요
+## 프로젝트 개요
 
 **MR2S(Metropolitan Ring Road System)**는 교차로와 보행로를 지도에 그리면 각 보행로의 일방통행 방향을 제안하고, 적용 전후의 이동 경로를 비교하는 시스템입니다.
 
-### 🎯 핵심 특징
+### 핵심 특징
 
 - **연결성 검사** — 어느 교차로에서 출발해도 다른 모든 교차로에 갈 수 있는지 확인합니다.
 - **우회 거리 평가** — 보행로에 방향을 부여하기 전과 후의 최단 경로를 비교합니다.
 - **군중 시뮬레이션** — 같은 출발지와 목적지 조건에서 이동 방향에 따라 혼잡 구간이 어떻게 달라지는지 살펴봅니다.
 
-## 🏗️ 시스템 아키텍처
+## 시스템 아키텍처
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
     E -->|시뮬레이션 입력| F["Twin World"]
 ```
 
-## 🛠️ 기술 스택과 저장소
+## 기술 스택과 저장소
 
 | 영역 | 저장소 | 역할 |
 | --- | --- | --- |
@@ -48,9 +48,10 @@ flowchart LR
 
 <a id="deployment"></a>
 
-## 🐳 배포 아키텍처
+## 배포 아키텍처
 
-웹 편집기에서 호출하는 최적화 API와 여러 그래프를 반복 계산하는 비교 실험은 실행 방식이 다릅니다. API 서버는 요청을 받아 결과를 반환하고, 실험용 컨테이너는 작업을 나눠 결과 파일을 남깁니다.
+웹 편집기에서 호출하는 최적화 API와 여러 그래프를 반복 계산하는 비교 실험은 실행 방식이 다릅니다.<br>
+API 서버는 요청을 받아 결과를 반환하고, 실험용 컨테이너는 작업을 나눠 결과 파일을 남깁니다.
 
 ### 최적화 API 이미지 배포
 
@@ -63,7 +64,8 @@ flowchart LR
     D -->|최적화 결과| E
 ```
 
-[백엔드 워크플로](https://github.com/quantum-guardians/mr2s-backend/blob/HEAD/.github/workflows/docker-ci.yml)는 `main`에 푸시하면 `ghcr.io/quantum-guardians/mr2s`에 `latest`와 커밋 SHA 태그를 게시합니다. 이 워크플로는 이미지 게시까지 담당합니다.
+[백엔드 워크플로](https://github.com/quantum-guardians/mr2s-backend/blob/HEAD/.github/workflows/docker-ci.yml)는 `main`에 푸시하면 `ghcr.io/quantum-guardians/mr2s`에 `latest`와 커밋 SHA 태그를 게시합니다.<br>
+이 워크플로는 이미지 게시까지 담당합니다.
 
 [백엔드 저장소](https://github.com/quantum-guardians/mr2s-backend)의 [Dockerfile](https://github.com/quantum-guardians/mr2s-backend/blob/HEAD/Dockerfile)을 사용해 로컬에서 API를 확인할 수 있습니다.
 
@@ -84,9 +86,11 @@ flowchart LR
     S --> V["결과 집계와 시각화"]
 ```
 
-[작업 생성기](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.worker)는 각각 다른 진입 명령을 사용합니다. [배치 실행 안내](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/README.md#L199-L286)에 작업 등록, 워커 실행, 결과 수집 방법이 정리돼 있습니다. 아래 실험 수치는 졸업과제 보고서에서 인용했습니다.
+[작업 생성기](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.worker)는 각각 다른 진입 명령을 사용합니다.<br>
+[배치 실행 안내](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/README.md#L199-L286)에 작업 등록, 워커 실행, 결과 수집 방법이 정리돼 있습니다.<br>
+아래 실험 수치는 졸업과제 보고서에서 인용했습니다.
 
-## 🔧 최적화 API
+## 최적화 API
 
 | 요청 | 기능 |
 | --- | --- |
@@ -95,11 +99,13 @@ flowchart LR
 
 [API 구현](https://github.com/quantum-guardians/capstone-2026/blob/044cabacf9c3b2268ee47072fe7820955c9a67a8/mr2s-backend/router/solver_v2_router.py#L28-L59)에서 잘못된 옵션은 400, 등록되지 않은 알고리즘은 404, 실행 환경이 준비되지 않은 경우는 503으로 구분합니다.
 
-## 💡 방향을 정할 때 고려한 두 가지 문제
+## 방향을 정할 때 고려한 두 가지 문제
 
 ### 1. 가까운 목적지까지 갈 수 없는 경우
 
-일방통행을 적용하면 일부 교차로에서 빠져나갈 수 없거나 특정 목적지에 들어갈 수 없는 경로가 생깁니다. 기본 평가 방식인 `stretch`는 모든 교차로 쌍이 서로 연결되지 않은 후보에 무한대 점수를 부여합니다. 연결된 후보끼리는 우회 거리 비율이 낮은 쪽을 우선합니다.
+일방통행을 적용하면 일부 교차로에서 빠져나갈 수 없거나 특정 목적지에 들어갈 수 없는 경로가 생깁니다.<br>
+기본 평가 방식인 `stretch`는 모든 교차로 쌍이 서로 연결되지 않은 후보에 무한대 점수를 부여합니다.<br>
+연결된 후보끼리는 우회 거리 비율이 낮은 쪽을 우선합니다.
 
 ```python
 if not nx.is_strongly_connected(directed):
@@ -112,13 +118,16 @@ if self.method == "stretch":
 
 ### 2. 큰 도로망을 양자 하드웨어에 배치하기 어려운 경우
 
-각 보행로의 방향을 이진 변수로 두고, 교차로에 들어오고 나가는 흐름과 짧은 경로로 연결되는 교차로 쌍을 이차식(QUBO)으로 표현합니다. 도로망이 커지면 변수 간 관계를 실제 양자 하드웨어에 배치하는 작업이 어려워집니다.
+각 보행로의 방향을 이진 변수로 두고, 교차로에 들어오고 나가는 흐름과 짧은 경로로 연결되는 교차로 쌍을 이차식(QUBO)으로 표현합니다.<br>
+도로망이 커지면 변수 간 관계를 실제 양자 하드웨어에 배치하는 작업이 어려워집니다.
 
-실험에서는 그래프를 나누지 않았을 때 정점 200개부터 정해진 시간 안에 배치를 찾지 못했습니다. 큰 구역의 경계를 순환하도록 고정하고 내부를 나눠 풀자 정점 500개에서도 모든 부분 그래프를 배치할 수 있었습니다.
+실험에서는 그래프를 나누지 않았을 때 정점 200개부터 정해진 시간 안에 배치를 찾지 못했습니다.<br>
+큰 구역의 경계를 순환하도록 고정하고 내부를 나눠 풀자 정점 500개에서도 모든 부분 그래프를 배치할 수 있었습니다.
 
-## 📊 실험 결과
+## 실험 결과
 
-정점 100~500개의 그래프 15개에서 D-Wave Advantage를 사용한 MR2S와 반복 지역 탐색(ILS)을 비교했습니다. 실행 시간은 정점 500개에서 측정한 평균입니다.
+정점 100~500개의 그래프 15개에서 D-Wave Advantage를 사용한 MR2S와 반복 지역 탐색(ILS)을 비교했습니다.<br>
+실행 시간은 정점 500개에서 측정한 평균입니다.
 
 | 비교 항목 | MR2S | ILS |
 | --- | ---: | ---: |
@@ -126,7 +135,8 @@ if self.method == "stretch":
 | 일방통행 적용 후 최단 거리 ÷ 적용 전 최단 거리 | 1.25~1.28 | 1.17~1.19 |
 | 모든 교차로 사이를 오갈 수 있는 배치 | 14/15 | 15/15 |
 
-**MR2S는 탐색 시간이 짧았고, ILS는 우회 거리가 짧았습니다.** MR2S의 4,260초 가운데 4,243초는 양자 하드웨어에 문제를 배치하는 데 들었습니다. 이 비교는 도로망의 경로와 계산 시간에 관한 결과이며 실제 행사장의 사고 감소 효과는 측정하지 않았습니다.
+**MR2S는 탐색 시간이 짧았고, ILS는 우회 거리가 짧았습니다.** MR2S의 4,260초 가운데 4,243초는 양자 하드웨어에 문제를 배치하는 데 들었습니다.<br>
+이 비교는 도로망의 경로와 계산 시간에 관한 결과이며 실제 행사장의 사고 감소 효과는 측정하지 않았습니다.
 
 <details>
 <summary>그래프 크기별 실행 시간과 우회 거리 비교</summary>
@@ -137,7 +147,7 @@ if self.method == "stretch":
 
 </details>
 
-## 🚀 시작하기
+## 시작하기
 
 1. [시뮬레이션 페이지](https://mr2s.vercel.app/)에서 보행로와 이동 방향을 살펴봅니다.
 2. 로컬에서 실행하려면 [통합 저장소의 설치 안내](https://github.com/quantum-guardians/capstone-2026#5-설치-및-실행-방법)를 확인합니다.
