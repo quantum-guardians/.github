@@ -1,38 +1,102 @@
-# Quantum Guardians
+# Quantum Guardians · MR2S
 
-Quantum Guardians는 양자 어닐링(Quantum Annealing)을 활용하여 군중 압착 사고(Crowd Crush)를 예방하기 위한 보행자 동선 최적화 솔루션을 연구·개발하는 팀입니다.
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![D-Wave Advantage](https://img.shields.io/badge/D--Wave-Advantage-52369D?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-111111?style=flat-square&logo=threedotjs&logoColor=white)
 
-# Metropolitan Ring Road System
+**Quantum Guardians**는 사람이 많이 모이는 행사장에서 보행자들이 서로 마주치는 구간을 줄이고, 목적지까지 이동할 수 있는 동선을 연구하는 팀입니다.
 
-[simulation page](https://mr2s.vercel.app/)
+[시뮬레이션](https://mr2s.vercel.app/) · [프로젝트 전체 코드와 실행 방법](https://github.com/quantum-guardians/capstone-2026) · [최종 보고서](https://github.com/quantum-guardians/capstone-2026/blob/main/docs/01.보고서/03.최종보고서.pdf) · [포스터](https://github.com/quantum-guardians/capstone-2026/blob/main/docs/02.포스터/포스터파일.pdf)
 
-이 프로젝트는 Quantum Annealing을 기반으로 군중 밀집 공간의 흐름을 최적화하여 압사 사고를 예방하는 솔루션입니다.
+## 📋 프로젝트 개요
 
-보행자 네트워크를 그래프로 모델링하고, QUBO(Quadratic Unconstrained Binary Optimization) 기반 최적화를 통해 보행 흐름 충돌을 줄이고 이동 효율성을 높이는 방향성을 탐색합니다.  
-프로젝트는 APSP(All-Pairs Shortest Paths) 최소화, 유량 보존(Flow Conservation), 연결성 유지(Connectivity Preservation) 등을 핵심 목표로 하며, 실제 도시 환경과 군중 시뮬레이션에 적용 가능한 시스템 구축을 목표로 합니다.
+**MR2S(Metropolitan Ring Road System)**는 교차로와 보행로를 지도에 그리면 각 보행로의 일방통행 방향을 제안하고, 적용 전후의 이동 경로를 비교하는 시스템입니다.
 
-## Repositories
+### 🎯 핵심 특징
 
-### [mr2s-module](https://github.com/quantum-guardians/mr2s-module)
-MR2S 솔루션의 핵심 최적화 알고리즘을 다루는 저장소입니다.  
-그래프 전처리, QUBO 모델링, APSP 최적화, 유량 보존 전략, 양자 어닐링 기반 솔버 등을 구현합니다.
+- **연결성 검사** — 어느 교차로에서 출발해도 다른 모든 교차로에 갈 수 있는지 확인합니다.
+- **우회 거리 평가** — 보행로에 방향을 부여하기 전과 후의 최단 경로를 비교합니다.
+- **군중 시뮬레이션** — 같은 출발지와 목적지 조건에서 이동 방향에 따라 혼잡 구간이 어떻게 달라지는지 살펴봅니다.
 
-### [mr2s-frontend](https://github.com/quantum-guardians/mr2s-frontend)
-MR2S 최적화 결과를 시각화하고 조작하기 위한 프론트엔드 저장소입니다.  
-그래프 입력, 최적화 실행, 결과 시각화, 벤치마크 확인 등의 기능을 제공합니다.
+## 🏗️ 시스템 아키텍처
 
-### [mr2s-backend](https://github.com/quantum-guardians/mr2s-backend)
-`mr2s-module`을 기반으로 최적화 요청을 처리하는 백엔드 서버 저장소입니다.  
-프론트엔드와 알고리즘 모듈을 연결하고, 그래프 처리 API와 실험 실행 흐름을 관리합니다.
+```mermaid
+flowchart LR
+    A["보행로 편집기"] -->|교차로와 보행로| B["FastAPI 서버"]
+    B --> C["그래프 분할"]
+    C --> D["QUBO 구성과 방향 탐색"]
+    D --> E["연결성과 우회 거리 평가"]
+    E -->|방향을 정한 도로망| A
+    E -->|시뮬레이션 입력| F["Twin World"]
+```
 
-### [approach-analysis](https://github.com/quantum-guardians/approach-analysis)
-MR2S의 다양한 최적화 접근 방식을 분석하고 비교하기 위한 연구용 저장소입니다.  
-APSP 상관관계 분석, 벤치마크, 하이퍼파라미터 실험, QUBO 전략 비교 등을 다룹니다.
+## 🛠️ 기술 스택과 저장소
 
-### [documents](https://github.com/quantum-guardians/documents)
-Quantum Guardians 프로젝트의 문서 자료를 관리하는 저장소입니다.  
-논문 초안, 발표 자료, 포스터, 연구 설명 문서, 실험 기록 등을 보관합니다.
+| 영역 | 저장소 | 역할 |
+| --- | --- | --- |
+| 웹 편집기 | [mr2s-frontend](https://github.com/quantum-guardians/mr2s-frontend) | React와 TypeScript로 도로망 입력과 결과 시각화 |
+| API | [mr2s-backend](https://github.com/quantum-guardians/mr2s-backend) | FastAPI로 그래프 입력을 받아 최적화 요청 처리 |
+| 최적화 | [mr2s-module](https://github.com/quantum-guardians/mr2s-module) | Python으로 그래프 분할, QUBO 생성, 후보 평가 |
+| 비교 실험 | [approach-analysis](https://github.com/quantum-guardians/approach-analysis) | 탐색 방법별 실행 시간과 경로 길이 분석 |
+| 시뮬레이션 | [Twin World](https://github.com/quantum-guardians/capstone-2026/tree/main/twin-world) · [2D 모형](https://github.com/quantum-guardians/capstone-2026/tree/main/simulation-react) · [Unity 모형](https://github.com/quantum-guardians/simulation) | 보행자 이동과 혼잡도 비교 |
+| 연구 자료 | [documents](https://github.com/quantum-guardians/documents) · [전체 프로젝트](https://github.com/quantum-guardians/capstone-2026) | 논문, 포스터, 졸업과제 보고서와 통합 실행 환경 |
 
-### [simulation](https://github.com/quantum-guardians/simulation)
-Unity 기반 3D 군중 시뮬레이션 저장소입니다.  
-최적화된 동선이 실제 보행 흐름, 혼잡도, 충돌 감소, 도착 시간 등에 어떤 영향을 주는지 검증합니다.
+## 🔧 최적화 API
+
+| 요청 | 기능 |
+| --- | --- |
+| `GET /api/v2/solvers` | 사용할 수 있는 알고리즘과 옵션, D-Wave 인증 필요 여부 조회 |
+| `POST /api/v2/solvers/{solver_name}` | 선택한 알고리즘으로 입력 그래프의 통행 방향 계산 |
+
+[API 구현](https://github.com/quantum-guardians/capstone-2026/blob/044cabacf9c3b2268ee47072fe7820955c9a67a8/mr2s-backend/router/solver_v2_router.py#L28-L59)에서 잘못된 옵션은 400, 등록되지 않은 알고리즘은 404, 실행 환경이 준비되지 않은 경우는 503으로 구분합니다.
+
+## 💡 방향을 정할 때 고려한 두 가지 문제
+
+### 1. 가까운 목적지까지 갈 수 없는 경우
+
+일방통행을 적용하면 일부 교차로에서 빠져나갈 수 없거나 특정 목적지에 들어갈 수 없는 경로가 생깁니다. 기본 평가 방식인 `stretch`는 모든 교차로 쌍이 서로 연결되지 않은 후보에 무한대 점수를 부여합니다. 연결된 후보끼리는 우회 거리 비율이 낮은 쪽을 우선합니다.
+
+```python
+if not nx.is_strongly_connected(directed):
+    return float("inf")
+if self.method == "stretch":
+    return self._stretch(solution, directed_lengths, vertices)
+```
+
+[방향 배치 평가 · apsp_sum_ranker.py L53–56](https://github.com/quantum-guardians/capstone-2026/blob/044cabacf9c3b2268ee47072fe7820955c9a67a8/mr2s-module/mr2s_module/evaluator/apsp_sum_ranker.py#L53-L56)
+
+### 2. 큰 도로망을 양자 하드웨어에 배치하기 어려운 경우
+
+각 보행로의 방향을 이진 변수로 두고, 교차로에 들어오고 나가는 흐름과 짧은 경로로 연결되는 교차로 쌍을 이차식(QUBO)으로 표현합니다. 도로망이 커지면 변수 간 관계를 실제 양자 하드웨어에 배치하는 작업이 어려워집니다.
+
+실험에서는 그래프를 나누지 않았을 때 정점 200개부터 정해진 시간 안에 배치를 찾지 못했습니다. 큰 구역의 경계를 순환하도록 고정하고 내부를 나눠 풀자 정점 500개에서도 모든 부분 그래프를 배치할 수 있었습니다.
+
+## 📊 실험 결과
+
+정점 100~500개의 그래프 15개에서 D-Wave Advantage를 사용한 MR2S와 반복 지역 탐색(ILS)을 비교했습니다. 실행 시간은 정점 500개에서 측정한 평균입니다.
+
+| 비교 항목 | MR2S | ILS |
+| --- | ---: | ---: |
+| 정점 500개에서 평균 실행 시간 | 4,260초 | 44,862초 |
+| 일방통행 적용 후 최단 거리 ÷ 적용 전 최단 거리 | 1.25~1.28 | 1.17~1.19 |
+| 모든 교차로 사이를 오갈 수 있는 배치 | 14/15 | 15/15 |
+
+**MR2S는 탐색 시간이 짧았고, ILS는 우회 거리가 짧았습니다.** MR2S의 4,260초 가운데 4,243초는 양자 하드웨어에 문제를 배치하는 데 들었습니다. 이 비교는 도로망의 경로와 계산 시간에 관한 결과이며 실제 행사장의 사고 감소 효과는 측정하지 않았습니다.
+
+<details>
+<summary>그래프 크기별 실행 시간과 우회 거리 비교</summary>
+
+![기법별 평균 실행 시간](https://raw.githubusercontent.com/quantum-guardians/capstone-2026/main/docs/figures/solver-runtime.png)
+
+![기법별 평균 거리 비율](https://raw.githubusercontent.com/quantum-guardians/capstone-2026/main/docs/figures/stretch-by-solver.png)
+
+</details>
+
+## 🚀 시작하기
+
+1. [시뮬레이션 페이지](https://mr2s.vercel.app/)에서 보행로와 이동 방향을 살펴봅니다.
+2. 로컬에서 실행하려면 [통합 저장소의 설치 안내](https://github.com/quantum-guardians/capstone-2026#5-설치-및-실행-방법)를 확인합니다.
+3. [실험 조건과 평가 방법](https://github.com/quantum-guardians/capstone-2026#45-실험-결과-및-평가)에서 각 방법의 결과를 비교합니다.
