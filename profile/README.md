@@ -25,7 +25,9 @@
 
 ## 시스템 아키텍처
 
-![편집기에서 입력한 도로망을 FastAPI가 최적화 모듈로 전달합니다. 방향 후보의 연결성과 우회 거리를 평가한 뒤 편집기와 Twin World에서 결과를 비교합니다.](images/mr2s-system.svg)
+![FastAPI에서 최적화 모듈로 전달한 도로망과 D-Wave API의 샘플링 요청 및 응답](images/mr2s-system.svg)
+
+- **[어닐링 방식](https://github.com/quantum-guardians/mr2s-module/blob/9bbe6700369e14c5cc5f74347f5c4df452935ea9/mr2s_module/qubo/qubo_solver.py#L65-L91)** — 모의 어닐링은 로컬에서 실행하고 양자 어닐링은 D-Wave API 호출
 
 ## 기술 스택과 저장소
 
@@ -42,15 +44,12 @@
 
 ## 배포 아키텍처
 
-- **최적화 API** — 편집기에서 받은 도로망의 방향을 계산해 응답
-- **비교 실험** — 그래프와 알고리즘별로 작업을 나눠 실행하고 결과 파일 저장
-
 ### 최적화 API 이미지 배포
 
-![백엔드 main에 푸시하면 GitHub Actions가 Docker 이미지를 GHCR에 게시합니다. 실행할 버전을 선택해 FastAPI 컨테이너를 시작합니다.](images/mr2s-deploy.svg)
+![GHCR 이미지로 실행한 FastAPI 컨테이너가 양자 어닐링 요청을 D-Wave API에 전달하는 구조](images/mr2s-deploy.svg)
 
 - **[백엔드 워크플로](https://github.com/quantum-guardians/mr2s-backend/blob/HEAD/.github/workflows/docker-ci.yml)** — `main` 푸시 시 `ghcr.io/quantum-guardians/mr2s`에 `latest`와 커밋 SHA 태그 게시
-- **실행** — 게시한 이미지 중 사용할 버전을 선택해 별도로 실행
+- **배포 범위** — 컨테이너 기동은 별도 진행
 - **로컬 빌드** — [백엔드 저장소](https://github.com/quantum-guardians/mr2s-backend)의 [Dockerfile](https://github.com/quantum-guardians/mr2s-backend/blob/HEAD/Dockerfile) 사용
 
 ```sh
@@ -60,14 +59,14 @@ docker run --rm -p 127.0.0.1:8000:8000 mr2s-api:local
 
 - **옵션과 인증 확인** — 다른 터미널에서 `curl http://127.0.0.1:8000/api/v2/solvers` 실행
 
-### 비교 실험용 컨테이너 구성
+### 비교 실험 분산 실행 설계
 
-![작업 생성기가 Redis 큐에 실험을 등록하면 AWS Batch 워커가 결과를 JSON으로 S3에 저장합니다. 결과 파일을 모아 탐색 방법을 비교합니다.](images/mr2s-batch.svg)
+![Redis 작업 큐와 Docker 워커, S3 결과 집계 코드의 구성](images/mr2s-batch.svg)
 
-- **공개 실행 구성** — [작업 생성기](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.worker)를 별도 명령으로 실행. Redis 큐에서 작업을 가져와 S3에 결과 저장
-- **실행 순서** — [배치 실행 안내](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/README.md#L199-L286)에 따라 작업 등록, 워커 실행, 결과 수집
-- **중단 대응** — 장기 실험의 중간 결과를 저장해 실패한 작업부터 재실행
-- **별도 설계안** — SQS로 작업을 전달하고 수요에 따라 Spot 인스턴스의 워커 수를 조절하는 구조
+- **컨테이너** — [작업 생성기](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.worker)를 별도 이미지로 빌드
+- **[작업 재시도](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/src/commands/poster_batch/queue.py#L51-L97)** — 처리 중 예외가 발생하면 시도 횟수 한도 내에서 Redis 큐에 다시 등록
+- **[결과 저장](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/src/commands/poster_batch/tasks.py#L67-L78)** — 작업별로 S3에 JSON 저장 · [저장 및 재시도 테스트](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/tests/test_poster_batch_cmd.py#L141-L212)
+- **실험 적용 범위** — [AWS Batch 워커 실행 구성](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/README.md#L199-L286)과 SQS·EC2 Spot 설계안은 실제 비교 실험에 사용하지 않음
 
 ## 최적화 API
 
@@ -82,7 +81,6 @@ docker run --rm -p 127.0.0.1:8000:8000 mr2s-api:local
 
 ### 1. 가까운 목적지까지 갈 수 없는 경우
 
-- **문제** — 일방통행 전환 후 특정 교차로에 들어가거나 빠져나갈 경로가 사라질 수 있음
 - **연결성** — 기본 `stretch` 평가에서 도달할 수 없는 교차로 쌍이 있으면 무한대 점수 부여
 - **후보 선택** — 모든 교차로가 연결된 후보 중 우회 거리 비율이 낮은 방향 우선
 
@@ -107,7 +105,6 @@ if self.method == "stretch":
 ## 실험 결과
 
 - **실험 조건** — 졸업과제 보고서의 정점 100~500개 그래프 15개. D-Wave Advantage를 사용한 MR2S와 반복 지역 탐색(ILS) 비교
-- **실행 시간** — 정점 500개 그래프의 평균
 
 | 비교 항목 | MR2S | ILS |
 | --- | ---: | ---: |
@@ -115,9 +112,7 @@ if self.method == "stretch":
 | 일방통행 적용 후 최단 거리 ÷ 적용 전 최단 거리 | 1.25~1.28 | 1.17~1.19 |
 | 모든 교차로 사이를 오갈 수 있는 배치 | 14/15 | 15/15 |
 
-- **비교 결과** — MR2S는 실행 시간, ILS는 우회 거리에서 우세
-- **시간 분석** — MR2S의 4,260초 중 4,243초를 양자 하드웨어 배치에 사용
-- **측정 범위** — 경로와 계산 시간 비교. 실제 행사장의 사고 감소 효과는 미측정
+- **양자 하드웨어 배치 시간** — 정점 500개에서 4,243초(전체의 99.6%)
 
 <details>
 <summary>그래프 크기별 실행 시간과 우회 거리 비교</summary>
@@ -128,8 +123,6 @@ if self.method == "stretch":
 
 </details>
 
-## 시작하기
+## 실행 및 평가 자료
 
-1. [시뮬레이션 페이지](https://mr2s.vercel.app/)에서 보행로와 이동 방향 확인
-2. 로컬 실행 시 [통합 저장소의 설치 안내](https://github.com/quantum-guardians/capstone-2026#5-설치-및-실행-방법) 참고
-3. [실험 조건과 평가 방법](https://github.com/quantum-guardians/capstone-2026#45-실험-결과-및-평가)에서 결과 비교
+[시뮬레이션 페이지](https://mr2s.vercel.app/) · [통합 저장소의 설치 안내](https://github.com/quantum-guardians/capstone-2026#5-설치-및-실행-방법) · [실험 조건과 평가 방법](https://github.com/quantum-guardians/capstone-2026#45-실험-결과-및-평가)
