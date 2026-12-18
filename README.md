@@ -2,28 +2,15 @@
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![D-Wave Advantage](https://img.shields.io/badge/D--Wave-Advantage-52369D?style=flat-square)
-![D-Wave Ocean SDK](https://img.shields.io/badge/D--Wave%20Ocean%20SDK-52369D?style=flat-square)
-![NetworkX](https://img.shields.io/badge/NetworkX-375A7F?style=flat-square)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![SciPy](https://img.shields.io/badge/SciPy-245998?style=flat-square&logo=scipy&logoColor=white)
-
+![NetworkX](https://img.shields.io/badge/NetworkX-375A7F?style=flat-square)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Uvicorn](https://img.shields.io/badge/Uvicorn-32556E?style=flat-square)
+
 ![React 19](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-111111?style=flat-square&logo=threedotjs&logoColor=white)
-
-![Matplotlib](https://img.shields.io/badge/Matplotlib-245573?style=flat-square)
-![pytest](https://img.shields.io/badge/pytest-206C91?style=flat-square&logo=pytest&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-D82C20?style=flat-square&logo=redis&logoColor=white)
-![Amazon SQS](https://img.shields.io/badge/Amazon%20SQS-9B286B?style=flat-square)
-![Amazon S3](https://img.shields.io/badge/Amazon%20S3-3F772C?style=flat-square)
-![Boto3](https://img.shields.io/badge/Boto3-855316?style=flat-square)
-
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![GHCR](https://img.shields.io/badge/GHCR-24292F?style=flat-square&logo=github&logoColor=white)
 
 **양자 어닐링을 활용한 보행로 방향 최적화 및 군중 흐름 시뮬레이션**
 
