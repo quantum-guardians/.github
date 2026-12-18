@@ -59,9 +59,11 @@ docker run --rm -p 127.0.0.1:8000:8000 mr2s-api:local
 
 - **옵션과 인증 확인** — 다른 터미널에서 `curl http://127.0.0.1:8000/api/v2/solvers` 실행
 
-### 비교 실험 분산 실행 설계
+### EC2 Spot 기반 분산 실험 설계
 
-![Redis 작업 큐와 Docker 워커, S3 결과 집계 코드의 구성](images/mr2s-batch.svg)
+![Amazon SQS의 작업을 각 EC2 Spot 인스턴스에 배치한 Docker 워커가 처리하고 결과를 S3에 저장하는 설계](images/mr2s-batch.svg)
+
+**Redis 기반 워커 구현**
 
 - **컨테이너** — [작업 생성기](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.worker)를 별도 이미지로 빌드
 - **[작업 재시도](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/src/commands/poster_batch/queue.py#L51-L97)** — 처리 중 예외가 발생하면 시도 횟수 한도 내에서 Redis 큐에 다시 등록
