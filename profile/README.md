@@ -81,43 +81,31 @@ docker run --rm -p 127.0.0.1:8000:8000 mr2s-api:local
 
 ## 핵심 설계
 
+![구역별 QUBO를 D-Wave API로 보내 Advantage QPU에서 방향 후보를 얻고 연결성과 우회 거리를 평가하는 과정](images/mr2s-annealing.svg)
+
 ### 1. 도로망 분할과 경계 방향 고정
 
 ![왼쪽부터 전체 도로망, 인접한 면을 묶은 구역, 순환 방향을 정한 구역 경계](https://raw.githubusercontent.com/quantum-guardians/capstone-2026/044cabacf9c3b2268ee47072fe7820955c9a67a8/docs/figures/macro-face-partition.png)
 
 - **제약** — 도로망 전체를 한 번에 처리하면 정점 200개부터 제한 시간 안에 양자 하드웨어 배치 실패
 - **[구역 분할](https://github.com/quantum-guardians/mr2s-module/blob/9bbe6700369e14c5cc5f74347f5c4df452935ea9/mr2s_module/cycle/face_cluster_partition.py#L55-L128)** — 인접한 면을 묶어 구역을 나누고 구역별로 내부 보행로의 방향을 탐색
-- **[경계 방향](https://github.com/quantum-guardians/mr2s-module/blob/9bbe6700369e14c5cc5f74347f5c4df452935ea9/mr2s_module/cycle/face_cluster_partition.py#L282-L314)** — 이웃한 구역을 서로 반대 방향으로 순환시켜 공유 경계의 통행 방향을 일치시킴
-- **검증** — 정점 500개 도로망에서도 모든 부분 그래프를 D-Wave Advantage에 배치
+- **[경계 방향](https://github.com/quantum-guardians/mr2s-module/blob/9bbe6700369e14c5cc5f74347f5c4df452935ea9/mr2s_module/cycle/face_cluster_partition.py#L282-L314)** — 인접한 구역에 서로 반대인 순환 방향을 부여해 공유 경계의 통행 방향을 일치시킴
+- **검증** — 정점 500개에서도 모든 구역을 D-Wave Advantage에 배치. 구역당 최대 4,391개 물리 큐비트 사용
 
-### 2. 짧은 경로를 활용한 목적 함수 설계
+### 2. 2-hop·3-hop 경로로 우회 거리 추정
 
 ![정점 50개, 간선 137개인 그래프에서 통행 방향 조합 500개의 최단 거리 합과 경로 길이별 도달 가능한 정점 쌍 수](https://raw.githubusercontent.com/quantum-guardians/capstone-2026/044cabacf9c3b2268ee47072fe7820955c9a67a8/docs/figures/nhop-apsp-correlation.png)
 
-- **목표** — 모든 교차로 쌍의 최단 거리 합 최소화
-- **관찰** — 통행 방향 조합 500개에서 짧은 경로로 연결되는 교차로 쌍이 많을수록 최단 거리 합이 작아지는 경향
-- **[QUBO 구성](https://github.com/quantum-guardians/mr2s-module/blob/9bbe6700369e14c5cc5f74347f5c4df452935ea9/mr2s_module/qubo/n_hop_poly_generator.py#L47-L98)** — 보행로 방향을 이진 변수로 표현하고 목적 함수를 이차식으로 유지하기 위해 2-hop·3-hop 경로만 사용
-
-### 3. 양자 어닐링과 통행 방향 평가
-
-![구역별 QUBO를 D-Wave API로 보내 Advantage QPU에서 방향 후보를 얻고 연결성과 우회 거리를 평가하는 과정](images/mr2s-annealing.svg)
-
-- **[샘플링](https://github.com/quantum-guardians/mr2s-module/blob/9bbe6700369e14c5cc5f74347f5c4df452935ea9/mr2s_module/qubo/qubo_solver.py#L120-L138)** — D-Wave Advantage에서 부분 그래프별로 100회 실행
-- **연결성 검사** — 한 쌍이라도 서로 오갈 수 없으면 해당 후보의 점수를 무한대로 처리
-- **후보 선택** — 일방통행 적용 전후의 최단 거리 비율(`stretch`)이 낮은 후보 우선
-
-```python
-if not nx.is_strongly_connected(directed):
-    return float("inf")
-if self.method == "stretch":
-    return self._stretch(solution, directed_lengths, vertices)
-```
-
-[방향 배치 평가 · apsp_sum_ranker.py L53–56](https://github.com/quantum-guardians/capstone-2026/blob/044cabacf9c3b2268ee47072fe7820955c9a67a8/mr2s-module/mr2s_module/evaluator/apsp_sum_ranker.py#L53-L56)
+- **대리 목적 함수** — 모든 교차로 쌍의 최단 거리 합을 이차식으로 직접 표현하기 어려워 짧은 경로로 연결되는 쌍의 수를 탐색에 사용
+- **관찰** — 정점 50개, 간선 137개인 도로망의 방향 조합 500개에서 짧은 경로로 연결된 쌍이 많을수록 최단 거리 합이 작아지는 경향
+- **[QUBO 구성](https://github.com/quantum-guardians/mr2s-module/blob/9bbe6700369e14c5cc5f74347f5c4df452935ea9/mr2s_module/qubo/n_hop_poly_generator.py#L47-L98)** — 보행로 방향을 이진 변수로 두고 2-hop·3-hop 경로로 목적 함수 구성
+- **[경로 길이 비교](https://github.com/quantum-guardians/capstone-2026/blob/044cabacf9c3b2268ee47072fe7820955c9a67a8/README.md#L189-L196)** — 도로망 200개에서 4-hop을 추가하면 변수 수와 계산 시간이 늘고, 네 가지 밀도 모두에서 3-hop 대비 우회 거리 비율이 개선되지 않음
+- **[최종 평가](https://github.com/quantum-guardians/capstone-2026/blob/044cabacf9c3b2268ee47072fe7820955c9a67a8/mr2s-module/mr2s_module/evaluator/apsp_sum_ranker.py#L53-L56)** — 모든 교차로를 오갈 수 있는 후보 중 실제 최단 거리 비율(`stretch`)이 낮은 배치 선택
 
 ## 실험 결과
 
-정점 100~500개인 도로망 15개에서 MR2S와 반복 지역 탐색(ILS) 비교
+- **비교 대상** — 정점 100~500개인 도로망 15개에서 MR2S와 반복 지역 탐색(ILS) 비교
+- **[샘플링](https://github.com/quantum-guardians/mr2s-module/blob/9bbe6700369e14c5cc5f74347f5c4df452935ea9/mr2s_module/qubo/qubo_solver.py#L120-L138)** — D-Wave Advantage에서 부분 그래프별로 100회 실행
 
 ![정점 500개에서 MR2S와 ILS의 평균 실행 시간은 각각 4,260초와 44,862초, 평균 최단 거리는 10.25와 9.52](images/mr2s-results.svg)
 
