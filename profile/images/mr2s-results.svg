@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="392" viewBox="0 0 1000 392" role="img" aria-labelledby="desc">
+<title id="desc">정점 100~500개에서 MR2S가 ILS보다 실행 시간이 짧고 평균 최단 거리는 더 깁니다. 정점 500개에서는 각각 4,260초와 44,862초, 평균 최단 거리는 10.25와 9.52입니다.</title>
+<!-- Simple Icons 13.21.0 · https://github.com/simple-icons/simple-icons/tree/13.21.0/icons -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path fill="#566470" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+<rect width="1000" height="392" fill="white"/>
+<g font-family="Arial, Malgun Gothic, sans-serif">
+<!-- https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/results/poster_results_v2/poster_results.json -->
+<path d="M315 25L353 25" stroke="#146497" stroke-width="3"/>
+<circle cx="334" cy="25" r="5.6" fill="#146497"/>
+<text x="366" y="31" font-size="18" fill="#146497" text-anchor="start">MR2S (D-Wave)</text>
+<path d="M555 25L593 25" stroke="#ad5520" stroke-width="3"/>
+<rect x="569" y="20" width="10" height="10" fill="#ad5520"/>
+<text x="606" y="31" font-size="18" fill="#ad5520" text-anchor="start">ILS</text>
+<text x="247" y="70" font-size="21" fill="#1e2b38" text-anchor="middle">평균 실행 시간 (초)</text>
+<path d="M84 309L410 309" stroke="#d3dce3" stroke-width="1"/>
+<text x="72" y="315" font-size="16" fill="#566470" text-anchor="end">0</text>
+<path d="M84 267L410 267" stroke="#d3dce3" stroke-width="1"/>
+<text x="72" y="273" font-size="16" fill="#566470" text-anchor="end">10,000</text>
+<path d="M84 225L410 225" stroke="#d3dce3" stroke-width="1"/>
+<text x="72" y="231" font-size="16" fill="#566470" text-anchor="end">20,000</text>
+<path d="M84 183L410 183" stroke="#d3dce3" stroke-width="1"/>
+<text x="72" y="189" font-size="16" fill="#566470" text-anchor="end">30,000</text>
+<path d="M84 141L410 141" stroke="#d3dce3" stroke-width="1"/>
+<text x="72" y="147" font-size="16" fill="#566470" text-anchor="end">40,000</text>
+<path d="M84 99L410 99" stroke="#d3dce3" stroke-width="1"/>
+<text x="72" y="105" font-size="16" fill="#566470" text-anchor="end">50,000</text>
+<text x="84" y="335" font-size="16" fill="#566470" text-anchor="middle">100</text>
+<text x="165.5" y="335" font-size="16" fill="#566470" text-anchor="middle">200</text>
+<text x="247" y="335" font-size="16" fill="#566470" text-anchor="middle">300</text>
+<text x="328.5" y="335" font-size="16" fill="#566470" text-anchor="middle">400</text>
+<text x="410" y="335" font-size="16" fill="#566470" text-anchor="middle">500</text>
+<text x="247" y="370" font-size="17" fill="#1e2b38" text-anchor="middle">정점 수</text>
+<rect x="79" y="302.7703466743426" width="10" height="10" fill="#ad5520"/>
+<path d="M84 307.7703466743426L165.5 293.3356980832162" stroke="#ad5520" stroke-width="3"/>
+<rect x="160.5" y="288.3356980832162" width="10" height="10" fill="#ad5520"/>
+<path d="M165.5 293.3356980832162L247 265.4956071049236" stroke="#ad5520" stroke-width="3"/>
+<rect x="242" y="260.4956071049236" width="10" height="10" fill="#ad5520"/>
+<path d="M247 265.4956071049236L328.5 149.11362525756022" stroke="#ad5520" stroke-width="3"/>
+<rect x="323.5" y="144.11362525756022" width="10" height="10" fill="#ad5520"/>
+<path d="M328.5 149.11362525756022L410 120.5802730709986" stroke="#ad5520" stroke-width="3"/>
+<rect x="405" y="115.5802730709986" width="10" height="10" fill="#ad5520"/>
+<text x="423" y="126.5802730709986" font-size="18" fill="#ad5520" text-anchor="start">44,862</text>
+<circle cx="84" cy="308.6180531491088" r="5.6" fill="#146497"/>
+<path d="M84 308.6180531491088L165.5 302.5642055213565" stroke="#146497" stroke-width="3"/>
+<circle cx="165.5" cy="302.5642055213565" r="5.6" fill="#146497"/>
+<path d="M165.5 302.5642055213565L247 298.147397487629" stroke="#146497" stroke-width="3"/>
+<circle cx="247" cy="298.147397487629" r="5.6" fill="#146497"/>
+<path d="M247 298.147397487629L328.5 295.19870710465034" stroke="#146497" stroke-width="3"/>
+<circle cx="328.5" cy="295.19870710465034" r="5.6" fill="#146497"/>
+<path d="M328.5 295.19870710465034L410 291.1086853911329" stroke="#146497" stroke-width="3"/>
+<circle cx="410" cy="291.1086853911329" r="5.6" fill="#146497"/>
+<text x="423" y="297.1086853911329" font-size="18" fill="#146497" text-anchor="start">4,260</text>
+<text x="732" y="70" font-size="21" fill="#1e2b38" text-anchor="middle">평균 최단 거리</text>
+<path d="M569 309L895 309" stroke="#d3dce3" stroke-width="1"/>
+<text x="557" y="315" font-size="16" fill="#566470" text-anchor="end">4</text>
+<path d="M569 279L895 279" stroke="#d3dce3" stroke-width="1"/>
+<text x="557" y="285" font-size="16" fill="#566470" text-anchor="end">5</text>
+<path d="M569 249L895 249" stroke="#d3dce3" stroke-width="1"/>
+<text x="557" y="255" font-size="16" fill="#566470" text-anchor="end">6</text>
+<path d="M569 219L895 219" stroke="#d3dce3" stroke-width="1"/>
+<text x="557" y="225" font-size="16" fill="#566470" text-anchor="end">7</text>
+<path d="M569 189L895 189" stroke="#d3dce3" stroke-width="1"/>
+<text x="557" y="195" font-size="16" fill="#566470" text-anchor="end">8</text>
+<path d="M569 159L895 159" stroke="#d3dce3" stroke-width="1"/>
+<text x="557" y="165" font-size="16" fill="#566470" text-anchor="end">9</text>
+<path d="M569 129L895 129" stroke="#d3dce3" stroke-width="1"/>
+<text x="557" y="135" font-size="16" fill="#566470" text-anchor="end">10</text>
+<path d="M569 99L895 99" stroke="#d3dce3" stroke-width="1"/>
+<text x="557" y="105" font-size="16" fill="#566470" text-anchor="end">11</text>
+<text x="569" y="335" font-size="16" fill="#566470" text-anchor="middle">100</text>
+<text x="650.5" y="335" font-size="16" fill="#566470" text-anchor="middle">200</text>
+<text x="732" y="335" font-size="16" fill="#566470" text-anchor="middle">300</text>
+<text x="813.5" y="335" font-size="16" fill="#566470" text-anchor="middle">400</text>
+<text x="895" y="335" font-size="16" fill="#566470" text-anchor="middle">500</text>
+<text x="732" y="370" font-size="17" fill="#1e2b38" text-anchor="middle">정점 수</text>
+<rect x="564" y="271.0020202020202" width="10" height="10" fill="#ad5520"/>
+<path d="M569 276.0020202020202L650.5 227.36934673366832" stroke="#ad5520" stroke-width="3"/>
+<rect x="645.5" y="222.36934673366832" width="10" height="10" fill="#ad5520"/>
+<path d="M650.5 227.36934673366832L732 192.71962095875142" stroke="#ad5520" stroke-width="3"/>
+<rect x="727" y="187.71962095875142" width="10" height="10" fill="#ad5520"/>
+<path d="M732 192.71962095875142L813.5 160.66898496240603" stroke="#ad5520" stroke-width="3"/>
+<rect x="808.5" y="155.66898496240603" width="10" height="10" fill="#ad5520"/>
+<path d="M813.5 160.66898496240603L895 143.46352705410823" stroke="#ad5520" stroke-width="3"/>
+<rect x="890" y="138.46352705410823" width="10" height="10" fill="#ad5520"/>
+<text x="908" y="149.46352705410823" font-size="18" fill="#ad5520" text-anchor="start">9.52</text>
+<circle cx="569" cy="265.1575757575757" r="5.6" fill="#146497"/>
+<path d="M569 265.1575757575757L650.5 213.5559045226131" stroke="#146497" stroke-width="3"/>
+<circle cx="650.5" cy="213.5559045226131" r="5.6" fill="#146497"/>
+<path d="M650.5 213.5559045226131L732 177.43511705685614" stroke="#146497" stroke-width="3"/>
+<circle cx="732" cy="177.43511705685614" r="5.6" fill="#146497"/>
+<path d="M732 177.43511705685614L813.5 142.06553884711784" stroke="#146497" stroke-width="3"/>
+<circle cx="813.5" cy="142.06553884711784" r="5.6" fill="#146497"/>
+<path d="M813.5 142.06553884711784L895 121.57402805611221" stroke="#146497" stroke-width="3"/>
+<circle cx="895" cy="121.57402805611221" r="5.6" fill="#146497"/>
+<text x="908" y="127.57402805611221" font-size="18" fill="#146497" text-anchor="start">10.25</text>
+</g></svg>
