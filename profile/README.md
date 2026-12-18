@@ -9,7 +9,7 @@
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-111111?style=flat-square&logo=threedotjs&logoColor=white)
 
-**Quantum Guardians** — 행사장 보행자의 이동 방향과 혼잡도를 연구하는 팀
+**양자 어닐링을 활용한 보행로 방향 최적화 및 군중 흐름 시뮬레이션**
 
 [시뮬레이션](https://mr2s.vercel.app/) · [핵심 설계](#핵심-설계) · [실험 결과](#실험-결과) · [배포 구조](#deployment) · [프로젝트 전체 코드와 실행 방법](https://github.com/quantum-guardians/capstone-2026) · [최종 보고서](https://github.com/quantum-guardians/capstone-2026/blob/main/docs/01.보고서/03.최종보고서.pdf) · [포스터](https://github.com/quantum-guardians/capstone-2026/blob/main/docs/02.포스터/포스터파일.pdf)
 
@@ -63,12 +63,12 @@ docker run --rm -p 127.0.0.1:8000:8000 mr2s-api:local
 
 ![Redis 또는 Amazon SQS의 작업을 각 EC2 Spot 인스턴스에 배치한 Docker 워커가 처리하고 결과를 S3에 저장하는 설계](images/mr2s-batch.svg)
 
-[작업 큐 선택](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/src/commands/poster_batch/cli.py#L41-L63) · `--queue-backend redis`(기본값) 또는 `--queue-backend sqs`
+[작업 큐 선택](https://github.com/quantum-guardians/approach-analysis/blob/5e0c8279857abd4579a0697b869785246e6bd91e/src/commands/poster_batch/cli.py#L41-L63) · `--queue-backend redis`(기본값) 또는 `--queue-backend sqs`
 
-- **컨테이너** — [작업 생성기](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/Dockerfile.worker)를 별도 이미지로 빌드
-- **[Redis](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/src/commands/poster_batch/queue.py#L51-L97)** — 처리 중 예외가 발생하면 시도 횟수 한도 내에서 Redis 큐에 다시 등록
-- **[Amazon SQS](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/src/commands/poster_batch/sqs.py#L55-L90)** — 처리 중 메시지 가시성 시간을 연장하고 S3 저장 후 메시지 삭제 · [구현 PR](https://github.com/quantum-guardians/approach-analysis/pull/44)
-- **[결과 저장](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/src/commands/poster_batch/tasks.py#L67-L78)** — 작업별로 S3에 JSON 저장 · [저장 및 재시도 테스트](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/tests/test_poster_batch_cmd.py#L141-L212)
+- **컨테이너** — [작업 생성기](https://github.com/quantum-guardians/approach-analysis/blob/5e0c8279857abd4579a0697b869785246e6bd91e/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/approach-analysis/blob/5e0c8279857abd4579a0697b869785246e6bd91e/Dockerfile.worker)를 별도 이미지로 빌드
+- **[Redis](https://github.com/quantum-guardians/approach-analysis/blob/5e0c8279857abd4579a0697b869785246e6bd91e/src/commands/poster_batch/queue.py#L51-L97)** — 처리 중 예외가 발생하면 시도 횟수 한도 내에서 Redis 큐에 다시 등록
+- **[Amazon SQS](https://github.com/quantum-guardians/approach-analysis/blob/5e0c8279857abd4579a0697b869785246e6bd91e/src/commands/poster_batch/sqs.py#L55-L90)** — 처리 중 메시지 가시성 시간을 연장하고 S3 저장 후 메시지 삭제 · [구현 PR](https://github.com/quantum-guardians/approach-analysis/pull/44)
+- **[결과 저장](https://github.com/quantum-guardians/approach-analysis/blob/5e0c8279857abd4579a0697b869785246e6bd91e/src/commands/poster_batch/tasks.py#L67-L78)** — 작업별로 S3에 JSON 저장 · [저장 및 재시도 테스트](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/tests/test_poster_batch_cmd.py#L141-L212)
 
 ## 최적화 API
 
