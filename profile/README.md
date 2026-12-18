@@ -61,13 +61,14 @@ docker run --rm -p 127.0.0.1:8000:8000 mr2s-api:local
 
 ### EC2 Spot 기반 분산 실험 설계
 
-![Amazon SQS의 작업을 각 EC2 Spot 인스턴스에 배치한 Docker 워커가 처리하고 결과를 S3에 저장하는 설계](images/mr2s-batch.svg)
+![Redis 또는 Amazon SQS의 작업을 각 EC2 Spot 인스턴스에 배치한 Docker 워커가 처리하고 결과를 S3에 저장하는 설계](images/mr2s-batch.svg)
 
-**Redis 기반 워커 구현**
+[작업 큐 선택](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/src/commands/poster_batch/cli.py#L41-L63) · `--queue-backend redis`(기본값) 또는 `--queue-backend sqs`
 
-- **컨테이너** — [작업 생성기](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.worker)를 별도 이미지로 빌드
-- **[작업 재시도](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/src/commands/poster_batch/queue.py#L51-L97)** — 처리 중 예외가 발생하면 시도 횟수 한도 내에서 Redis 큐에 다시 등록
-- **[결과 저장](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/src/commands/poster_batch/tasks.py#L67-L78)** — 작업별로 S3에 JSON 저장 · [저장 및 재시도 테스트](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/tests/test_poster_batch_cmd.py#L141-L212)
+- **컨테이너** — [작업 생성기](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/Dockerfile.worker)를 별도 이미지로 빌드
+- **[Redis](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/src/commands/poster_batch/queue.py#L51-L97)** — 처리 중 예외가 발생하면 시도 횟수 한도 내에서 Redis 큐에 다시 등록
+- **[Amazon SQS](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/src/commands/poster_batch/sqs.py#L55-L90)** — 처리 중 메시지 가시성 시간을 연장하고 S3 저장 후 메시지 삭제 · [구현 PR](https://github.com/quantum-guardians/approach-analysis/pull/44)
+- **[결과 저장](https://github.com/quantum-guardians/approach-analysis/blob/b313c4907701cc867e04a6a242d1972ff508e475/src/commands/poster_batch/tasks.py#L67-L78)** — 작업별로 S3에 JSON 저장 · [저장 및 재시도 테스트](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/tests/test_poster_batch_cmd.py#L141-L212)
 
 ## 최적화 API
 
