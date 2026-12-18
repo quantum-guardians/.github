@@ -66,7 +66,6 @@ docker run --rm -p 127.0.0.1:8000:8000 mr2s-api:local
 - **컨테이너** — [작업 생성기](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.task-maker)와 [워커](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/Dockerfile.worker)를 별도 이미지로 빌드
 - **[작업 재시도](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/src/commands/poster_batch/queue.py#L51-L97)** — 처리 중 예외가 발생하면 시도 횟수 한도 내에서 Redis 큐에 다시 등록
 - **[결과 저장](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/src/commands/poster_batch/tasks.py#L67-L78)** — 작업별로 S3에 JSON 저장 · [저장 및 재시도 테스트](https://github.com/quantum-guardians/approach-analysis/blob/595d81477e2bd1b7009ed12435cf994ce3cc407d/tests/test_poster_batch_cmd.py#L141-L212)
-- **실험 적용 범위** — [AWS Batch 워커 실행 구성](https://github.com/quantum-guardians/capstone-2026/blob/main/approach-analysis/README.md#L199-L286)과 SQS·EC2 Spot 설계안은 실제 비교 실험에 사용하지 않음
 
 ## 최적화 API
 
